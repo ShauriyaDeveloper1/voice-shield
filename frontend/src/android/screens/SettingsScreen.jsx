@@ -14,7 +14,6 @@ import {
   LogOut,
   ChevronRight,
   Download,
-  Smartphone,
   Sparkles,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -27,7 +26,6 @@ export default function SettingsScreen({
   onUpdateUser,
   onLogout,
   onOpenInstallModal,
-  onOpenEmulator,
   canInstallPwa,
   onInstallPwa,
   onToast,
@@ -113,20 +111,13 @@ export default function SettingsScreen({
         </div>
 
         {/* APK & Web Experience Section */}
-        <div className="vs-section-label" style={{ padding: '6px 4px 2px' }}>ORIGINAL APK & EMULATOR</div>
+        <div className="vs-section-label" style={{ padding: '6px 4px 2px' }}>ORIGINAL APK</div>
         <div className="vs-card" style={{ padding: '2px 14px' }}>
           <SettingsRow
             icon={<Download size={19} style={{ color: 'var(--vs-secondary)' }} />}
             title="Install VoiceShield APK"
             subtitle={`Download original Android APK (${APK_VERSION})`}
             onClick={onOpenInstallModal}
-          />
-          <div className="vs-divider" />
-          <SettingsRow
-            icon={<Smartphone size={19} style={{ color: 'var(--vs-primary)' }} />}
-            title="Live Android APK Emulator"
-            subtitle="Stream raw APK binary via Appetize.io"
-            onClick={onOpenEmulator}
           />
           {canInstallPwa && (
             <>

@@ -12,13 +12,16 @@ export const APK_DOWNLOAD_URL =
 export const APK_VERSION = import.meta.env.VITE_APK_VERSION?.trim() || 'v1.0';
 export const APK_PACKAGE_NAME = 'com.sagar.voice_shield';
 
-// Configurable cloud Android emulator embed URL (e.g., Appetize.io embed URL)
-export const DEFAULT_APPETIZE_URL = import.meta.env.VITE_APPETIZE_URL?.trim() || '';
+export const APK_ONLY_FEATURES = [
+  'Listening to normal SIM / WhatsApp / Telegram calls in the background.',
+  'Floating warning popup on top of other apps (SYSTEM_ALERT_WINDOW).',
+  'Earpiece & proximity sensor (screen turning off near your ear).',
+  'Phone-level permissions & background services when the app is closed.',
+];
 
 export const HF_SPACE_URL =
   import.meta.env.VITE_HF_SPACE_URL?.trim() || 'https://shauriya24-voiceshield.hf.space';
 
-export const CUSTOM_EMULATOR_STORAGE_KEY = 'voiceshield_appetize_url';
 export const CUSTOM_APK_URL_STORAGE_KEY = 'voiceshield_custom_apk_url';
 
 export function getEffectiveApkUrl() {
@@ -29,16 +32,6 @@ export function getEffectiveApkUrl() {
     // ignore storage errors
   }
   return APK_DOWNLOAD_URL;
-}
-
-export function getEffectiveEmulatorUrl() {
-  try {
-    const custom = localStorage.getItem(CUSTOM_EMULATOR_STORAGE_KEY);
-    if (custom && custom.trim()) return custom.trim();
-  } catch {
-    // ignore storage errors
-  }
-  return DEFAULT_APPETIZE_URL;
 }
 
 export function isAndroidDevice() {

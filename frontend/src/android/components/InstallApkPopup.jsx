@@ -10,6 +10,7 @@ import {
   Settings2,
 } from 'lucide-react';
 import {
+  APK_ONLY_FEATURES,
   APK_VERSION,
   APK_PACKAGE_NAME,
   GITHUB_RELEASES_URL,
@@ -96,7 +97,6 @@ export function InstallApkModal({
   onClose,
   canInstallPwa,
   onInstallPwa,
-  onOpenEmulator,
 }) {
   const [customUrl, setCustomUrl] = useState(() => getEffectiveApkUrl());
   const [showCustom, setShowCustom] = useState(false);
@@ -146,22 +146,27 @@ export function InstallApkModal({
           </button>
         </div>
 
-        {/* Highlights */}
+        {/* APK-only features highlight */}
         <div
           className="vs-card low"
           style={{ padding: 12, marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 8 }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5 }}>
-            <ShieldCheck size={16} style={{ color: 'var(--vs-secondary)', flexShrink: 0 }} />
-            <span>Full Android call detection, floating overlay & speaker mode</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 700, color: 'var(--vs-secondary)' }}>
+            <ShieldCheck size={16} style={{ flexShrink: 0 }} />
+            <span>Install the APK on mobile to use these 4 features:</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5 }}>
-            <CheckCircle2 size={16} style={{ color: 'var(--vs-primary)', flexShrink: 0 }} />
-            <span>Real-time AASIST deepfake detection + Blockchain voice ID</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5 }}>
-            <Smartphone size={16} style={{ color: 'var(--vs-tertiary)', flexShrink: 0 }} />
+          <ul style={{ paddingLeft: 18, margin: 0, display: 'flex', flexDirection: 'column', gap: 5, fontSize: 12, color: 'var(--vs-on-surface-variant)', lineHeight: 1.45 }}>
+            {APK_ONLY_FEATURES.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11.5, color: 'var(--vs-tertiary)', marginTop: 2 }}>
+            <Smartphone size={14} style={{ flexShrink: 0 }} />
             <span>Requires Android 8.0+ (API 26+) • {android ? 'Compatible device detected' : 'Transfer or scan on Android'}</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11.5, color: 'var(--vs-primary)' }}>
+            <CheckCircle2 size={14} style={{ flexShrink: 0 }} />
+            <span>Real-time AASIST deepfake detection + Blockchain voice ID</span>
           </div>
         </div>
 
@@ -189,18 +194,6 @@ export function InstallApkModal({
               <span>Add Web App to Home Screen</span>
             </button>
           )}
-
-          <button
-            className="vs-btn vs-btn-tonal"
-            style={{ width: '100%' }}
-            onClick={() => {
-              onClose();
-              onOpenEmulator();
-            }}
-          >
-            <Smartphone size={16} />
-            <span>Launch Live APK Emulator View</span>
-          </button>
         </div>
 
         {/* Installation steps */}

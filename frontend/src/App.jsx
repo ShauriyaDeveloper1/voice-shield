@@ -9,7 +9,6 @@ import VerifySuccess from './pages/VerifySuccess';
 import AndroidTopBar from './android/components/AndroidTopBar';
 import AndroidBottomNav from './android/components/AndroidBottomNav';
 import { InstallApkBanner, InstallApkModal } from './android/components/InstallApkPopup';
-import ApkEmulatorModal from './android/components/ApkEmulatorModal';
 import OtpAuthScreen from './android/screens/OtpAuthScreen';
 import FavoritesScreen from './android/screens/FavoritesScreen';
 import RecentsScreen from './android/screens/RecentsScreen';
@@ -19,7 +18,7 @@ import ShieldHubScreen from './android/screens/ShieldHubScreen';
 import ActiveCallScreen from './android/screens/ActiveCallScreen';
 import SpeakerProtectionScreen from './android/screens/SpeakerProtectionScreen';
 import SettingsScreen from './android/screens/SettingsScreen';
-import { APK_VERSION, getEffectiveApkUrl, isStandalonePwa } from './config/appConfig';
+import { APK_ONLY_FEATURES, APK_VERSION, getEffectiveApkUrl, isStandalonePwa } from './config/appConfig';
 
 const SHELL_ROUTES = ['/favorites', '/recents', '/contacts', '/shield'];
 const DISMISS_KEY = 'vs_apk_banner_dismissed';
@@ -33,7 +32,6 @@ function VoiceShieldAppContent({
   showApkBanner,
   onDismissBanner,
   onOpenInstallModal,
-  onOpenEmulator,
   canInstallPwa,
   onInstallPwa,
   toast,
@@ -139,13 +137,6 @@ function VoiceShieldAppContent({
           >
             <Download size={17} /> Install Original APK ({APK_VERSION})
           </a>
-          <button
-            className="vs-btn vs-btn-primary"
-            style={{ width: '100%' }}
-            onClick={onOpenEmulator}
-          >
-            <Smartphone size={17} /> Launch Live APK Emulator
-          </button>
           {canInstallPwa && (
             <button
               className="vs-btn vs-btn-outline"
@@ -155,6 +146,20 @@ function VoiceShieldAppContent({
               <Sparkles size={16} /> Add Web App to Desktop
             </button>
           )}
+        </div>
+
+        <div className="vs-desktop-apk-features">
+          <div className="vs-desktop-apk-features-title">
+            <Smartphone size={14} /> Why install the mobile APK?
+          </div>
+          <p className="vs-desktop-apk-features-sub">
+            The browser version runs in-app calls & AI detection, while installing the Android APK on your mobile is required for:
+          </p>
+          <ul>
+            {APK_ONLY_FEATURES.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
         </div>
 
         <div className="vs-desktop-meta">
@@ -179,7 +184,6 @@ function VoiceShieldAppContent({
           <AndroidTopBar
             backendOnline={backendOnline}
             onOpenInstallModal={onOpenInstallModal}
-            onOpenEmulator={onOpenEmulator}
           />
         )}
 
@@ -207,7 +211,6 @@ function VoiceShieldAppContent({
                 onUpdateUser={onUpdateUser}
                 onLogout={onLogout}
                 onOpenInstallModal={onOpenInstallModal}
-                onOpenEmulator={onOpenEmulator}
                 canInstallPwa={canInstallPwa}
                 onInstallPwa={onInstallPwa}
                 onToast={showToast}
@@ -237,7 +240,6 @@ export default function App() {
   });
   const [backendOnline, setBackendOnline] = useState(null);
   const [showInstallModal, setShowInstallModal] = useState(false);
-  const [showEmulatorModal, setShowEmulatorModal] = useState(false);
   const [showApkBanner, setShowApkBanner] = useState(() => {
     if (isStandalonePwa()) return false;
     try {
@@ -329,7 +331,6 @@ export default function App() {
           showApkBanner={showApkBanner}
           onDismissBanner={handleDismissBanner}
           onOpenInstallModal={() => setShowInstallModal(true)}
-          onOpenEmulator={() => setShowEmulatorModal(true)}
           canInstallPwa={Boolean(deferredPrompt)}
           onInstallPwa={handleInstallPwa}
           toast={toast}
@@ -341,12 +342,6 @@ export default function App() {
           onClose={() => setShowInstallModal(false)}
           canInstallPwa={Boolean(deferredPrompt)}
           onInstallPwa={handleInstallPwa}
-          onOpenEmulator={() => setShowEmulatorModal(true)}
-        />
-
-        <ApkEmulatorModal
-          open={showEmulatorModal}
-          onClose={() => setShowEmulatorModal(false)}
         />
       </CallProvider>
     </AndroidStoreProvider>

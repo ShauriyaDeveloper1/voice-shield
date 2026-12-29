@@ -1,4 +1,4 @@
-import { UserCircle2, Download, Smartphone } from 'lucide-react';
+import { UserCircle2, Download } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const ROUTE_LABELS = {
@@ -14,7 +14,6 @@ const ROUTE_LABELS = {
 export default function AndroidTopBar({
   backendOnline,
   onOpenInstallModal,
-  onOpenEmulator,
 }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -49,15 +48,6 @@ export default function AndroidTopBar({
         </div>
 
         <div className="vs-topbar-actions">
-          <button
-            className="vs-icon-btn primary"
-            onClick={onOpenEmulator}
-            title="Switch to Live Android APK Emulator"
-            aria-label="Open Live APK Emulator"
-          >
-            <Smartphone size={17} />
-          </button>
-
           <button
             className="vs-icon-btn accent"
             onClick={onOpenInstallModal}
